@@ -29,6 +29,9 @@ spec:
               value: "sqlite"
             - name: VIKUNJA_DATABASE_PATH
               value: "/app/vikunja/files/vikunja.db"
+            # disallow new users, should not be open to public
+            - name: VIKUNJA_SERVICE_ENABLEREGISTRATION
+              value: "false"
           envFrom:
             - secretRef:
                 name: vikunja-secrets
