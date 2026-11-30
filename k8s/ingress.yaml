@@ -10,10 +10,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - ://wurm.odaa.de
+        - wurm.odaa.de
       secretName: vikunja-tls
   rules:
-    - host: ://wurm.odaa.de
+    - host: wurm.odaa.de
       http:
         paths:
           - path: /
