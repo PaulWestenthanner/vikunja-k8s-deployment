@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vikunja
+  namespace: vikunja
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: vikunja
+  template:
+    metadata:
+      labels:
+        app: vikunja
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: vikunja
+          image: vikunja/vikunja:latest
+          ports:
+            - containerPort: 3456
+          env:
+            - name: VIKUNJA_SERVICE_PUBLICURL
+              value: "https://wurm.odaa.de"
+            - name: VIKUNJA_DATABASE_TYPE
+              value: "sqlite"
+            - name: VIKUNJA_DATABASE_PATH
+              value: "/app/vikunja/files/vikunja.db"
+          envFrom:
+            - secretRef:
+                name: vikunja-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /app/vikunja/files
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: vikunja-data
